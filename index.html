@@ -1,129 +1,100 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>48 heures de prière non-stop · Love Expression Assembly</title>
-<meta name="description" content="Choisissez votre heure de permanence et rejoignez la chaîne de prière. Du jeudi 26 au vendredi 27 novembre 2026.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#140036">
-<meta property="og:type" content="website">
-<meta property="og:title" content="48 heures de prière non-stop">
-<meta property="og:description" content="Choisissez votre heure de permanence et rejoignez la chaîne de prière.">
-<meta property="og:url" content="https://vhechurch.github.io/48h/">
-<meta property="og:image" content="https://vhechurch.github.io/48h/img/apercu.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/icone-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="img/icone-180.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" as="image" href="img/affiche-48h.webp">
-<link rel="preload" as="font" type="font/woff2" href="fonts/barlow-condensed-italic-800.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<meta name="theme-color" content="#150039">
+<title>48 heures de prière · Love Expression Assembly</title>
+<meta property="og:title" content="48 heures de prière non-stop · accomplies">
+<meta property="og:description" content="Merci à chacun. Le prochain temps de prière sera annoncé bientôt.">
+<link rel="icon" href="/48h/img/icone-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/48h/img/icone-180.png">
+<style>
+@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:800;src:url(/48h/fonts/barlow-condensed-italic-800.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Montserrat;font-weight:500;src:url(/48h/fonts/montserrat-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Montserrat;font-weight:700;src:url(/48h/fonts/montserrat-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{--nuit:#150039;--cyan:#35d0ee;--jaune:#ffe21a;--texte:#f5eeff;--doux:#c9b5ee;--bande:linear-gradient(95deg,#6a0fa8,#b716e4 55%,#f127ff)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--nuit);color:var(--texte);font:500 17px/1.55 Montserrat,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:hidden}
+.fond{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(90% 60% at 80% 8%,rgba(120,30,220,.55),transparent 70%),
+  radial-gradient(70% 50% at 10% 55%,rgba(40,20,160,.6),transparent 70%),
+  linear-gradient(180deg,#1a0145,#150039 45%,#1b0450)}
+.fond i{position:absolute;bottom:-10%;width:var(--l);height:var(--h);left:var(--x);filter:blur(var(--f));
+  background:linear-gradient(0deg,transparent,var(--c) 35%,transparent);animation:lueur var(--d) ease-in-out var(--r) infinite alternate}
+@keyframes lueur{from{opacity:.08;transform:translateY(6%)}to{opacity:.42;transform:translateY(-4%)}}
+@media (prefers-reduced-motion:reduce){.fond i{animation:none;opacity:.25}}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,5vw,56px);padding-top:calc(18px + env(safe-area-inset-top))}
+header img{height:40px;width:auto;display:block}
+.langues{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px;background:rgba(20,0,54,.45)}
+.langues button{border:0;background:none;color:inherit;font:700 13px Montserrat,sans-serif;min-width:40px;height:32px;border-radius:99px;cursor:pointer}
+.langues button[aria-pressed=true]{background:#fff;color:#2a0670}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+main{flex:1;display:flex;align-items:center;padding:24px clamp(18px,5vw,56px) 48px}
+.bloc{max-width:760px}
+.etiquette{display:inline-block;background:var(--bande);color:#fff;font:700 13px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px 8px;border-radius:4px}
+h1{margin:22px 0 0;font:italic 800 clamp(48px,9.5vw,104px)/.92 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.005em;text-wrap:balance}
+h1 em{font-style:inherit;color:var(--jaune)}
+.merci{margin:26px 0 0;font-size:clamp(17px,2.2vw,20px);color:var(--texte);max-width:620px}
+.verset{margin:22px 0 0;padding-left:16px;border-left:3px solid var(--cyan);color:var(--doux);font-size:15px;max-width:560px}
+.verset b{display:block;color:var(--cyan);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
+.prochain{margin:34px 0 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.prochain span{font-weight:700;color:var(--doux)}
+.prochain a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:#fff;color:#2a0670;font-weight:700;text-decoration:none}
+footer{padding:0 clamp(18px,5vw,56px) calc(22px + env(safe-area-inset-bottom));font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--doux)}
+footer b{color:var(--jaune);font-weight:700}
+</style>
 </head>
 <body>
-<div class="faisceaux" id="faisceaux" aria-hidden="true"></div>
-
-<header class="haut">
-  <a class="marque" href="https://vhechurch.ca" target="_blank" rel="noopener" aria-label="Love Expression Assembly">
-    <img src="img/logo-lea.webp" alt="Love Expression Assembly" width="150" height="50">
-  </a>
+<div class="fond" aria-hidden="true">
+  <i style="--x:6%;--l:90px;--h:80%;--f:30px;--c:#a81dff;--d:7s;--r:-2s"></i>
+  <i style="--x:24%;--l:40px;--h:95%;--f:18px;--c:#35d0ee;--d:9s;--r:-5s"></i>
+  <i style="--x:47%;--l:120px;--h:70%;--f:40px;--c:#f127ff;--d:8s;--r:-1s"></i>
+  <i style="--x:68%;--l:50px;--h:90%;--f:22px;--c:#6a0fa8;--d:10s;--r:-6s"></i>
+  <i style="--x:86%;--l:80px;--h:85%;--f:30px;--c:#35d0ee;--d:7.5s;--r:-3s"></i>
+</div>
+<header>
+  <img src="/48h/img/logo-lea.webp" alt="Love Expression Assembly">
   <div class="langues" role="group" aria-label="Langue / Language">
-    <button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button>
+    <button type="button" data-l="fr" aria-pressed="true">FR</button>
+    <button type="button" data-l="en" aria-pressed="false">EN</button>
   </div>
 </header>
-
 <main>
-  <section class="ouverture">
-    <div class="art"><img src="img/affiche-48h.webp" alt="" width="1181" height="1142"></div>
-    <div class="accroche">
-      <h1 class="titre-en" data-t="h1"></h1>
-      <p class="dates"><span class="bande"><span data-t="dates"></span></span></p>
-      <p class="heures" data-t="heures"></p>
-      <div class="rebours" id="rebours"></div>
-      <div class="actions">
-        <button type="button" class="btn principal" id="ouvrir"><span data-t="choisir"></span></button>
-        <a class="btn second" id="joindre" href="https://meet.google.com/xst-vqho-giu" target="_blank" rel="noopener">
-          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h8A1.5 1.5 0 0 1 15 6.500v11a1.500 1.500 0 0 1-1.500 1.500h-8A1.500 1.500 0 0 1 4 17.500zM16.500 10.200 20.200 7.400c.5-.4 1.300 0 1.300.700v7.800c0 .700-.800 1.100-1.300.700l-3.700-2.800z" fill="currentColor"/></svg><b data-t="joindre"></b></span>
-        </a>
-        <a class="vers-direct" href="direct/" data-t="ecran"></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="moi" id="moi" hidden></section>
-
-  <section class="chaine" id="chaine">
-    <div class="cadran-bloc">
-      <h2 data-t="chaine"></h2>
-      <div class="cadran"><svg id="cadran" viewBox="0 0 400 400" role="img"></svg>
-        <div class="centre"><strong id="nb">–</strong><span data-t="couvertes"></span></div>
-      </div>
-      <p class="legende"><span><i class="ext"></i><em data-t="jeudi"></em></span><span><i class="int"></i><em data-t="vendredi"></em></span></p>
-      <div class="garde" id="garde"></div>
-      <div class="urgence" id="urgence"></div>
-    </div>
-
-    <div class="calendrier">
-      <div class="cal-tete">
-        <h2 data-t="calendrier"></h2>
-        <p class="aide" data-t="aide"></p>
-      </div>
-      <div class="onglets" role="tablist">
-        <button type="button" role="tab" data-jour="0"><b data-t="jeudi"></b><small id="c0"></small></button>
-        <button type="button" role="tab" data-jour="1"><b data-t="vendredi"></b><small id="c1"></small></button>
-      </div>
-      <p class="etat" id="etat" role="status"></p>
-      <div id="grille"></div>
-    </div>
-  </section>
-
-  <section class="verset">
-    <blockquote data-t="verset"></blockquote>
-    <p data-t="ref"></p>
-  </section>
+  <div class="bloc" lang="fr" data-lang="fr">
+    <span class="etiquette">48 heures de prière non-stop</span>
+    <h1>La chaîne de prière est <em>accomplie.</em></h1>
+    <p class="merci">Merci à chacun pour ses heures de veille, de jour comme de nuit. Les inscriptions et l’écran de prière sont fermés pour le moment.</p>
+    <p class="verset">« Priez sans cesse. »<b>1 Thessaloniciens 5.17</b></p>
+    <p class="prochain"><span>Le prochain temps de prière sera annoncé bientôt.</span><a href="https://www.vhechurch.ca/">vhechurch.ca</a></p>
+  </div>
+  <div class="bloc" lang="en" data-lang="en" hidden>
+    <span class="etiquette">48 hours of non-stop prayer</span>
+    <h1>The prayer chain is <em>complete.</em></h1>
+    <p class="merci">Thank you, each one, for your hours of watch, day and night. Sign-ups and the prayer screen are closed for now.</p>
+    <p class="verset">“Pray without ceasing.”<b>1 Thessalonians 5:17</b></p>
+    <p class="prochain"><span>The next time of prayer will be announced soon.</span><a href="https://www.vhechurch.ca/">vhechurch.ca</a></p>
+  </div>
 </main>
-
-<footer>
-  <img src="img/logo-lea.webp" alt="Love Expression Assembly" width="270" height="90" loading="lazy">
-  <p class="slogan" data-t="slogan"></p>
-  <p><a href="https://vhechurch.ca" target="_blank" rel="noopener">vhechurch.ca</a></p>
-</footer>
-
-<div class="barre" id="barre" hidden>
-  <div><strong id="barre-h"></strong><small id="barre-d"></small></div>
-  <button type="button" class="raz" id="raz"></button>
-  <button type="button" class="btn principal petit" id="continuer"><span data-t="continuer"></span></button>
-</div>
-
-<dialog id="fiche">
-  <form id="form" novalidate>
-    <button type="button" class="fermer" id="fermer" aria-label="Fermer">×</button>
-    <h2 data-t="maPermanence"></h2>
-    <fieldset><legend data-t="jour"></legend>
-      <div class="jours">
-        <label><input type="radio" name="jour" value="0"><span data-t="jeudi"></span></label>
-        <label><input type="radio" name="jour" value="1"><span data-t="vendredi"></span></label>
-      </div>
-    </fieldset>
-    <div class="deux">
-      <label><span data-t="de"></span><select id="de"></select></label>
-      <label><span data-t="a"></span><select id="a"></select></label>
-    </div>
-    <p class="resume" id="resume"></p>
-    <label class="nom"><span data-t="nom"></span><input id="nom" name="name" autocomplete="name" maxlength="40" enterkeyhint="done"></label>
-    <p class="note" data-t="noteNom"></p>
-    <input class="piege" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="alerte" id="alerte" role="alert"></p>
-    <button type="submit" class="btn principal large" id="valider"><span data-t="valider"></span></button>
-  </form>
-  <div id="merci" hidden></div>
-</dialog>
-<div class="annonce" id="annonce" role="status"></div>
-
-<script src="config.js?v=3"></script>
-<script src="textes.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<footer lang="fr" data-lang="fr">Partager l’amour de <b>Christ</b> pour changer le monde</footer>
+<footer lang="en" data-lang="en" hidden>Sharing the love of <b>Christ</b> to change the world</footer>
+<script>
+(function () {
+  var k = 'lang48', l = 'fr';
+  try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem(k) || ((navigator.language || '').slice(0, 2) === 'en' ? 'en' : 'fr'); } catch (e) {}
+  function mettre(v) {
+    l = v === 'en' ? 'en' : 'fr'; document.documentElement.lang = l;
+    document.title = l === 'en' ? '48 hours of prayer · Love Expression Assembly' : '48 heures de prière · Love Expression Assembly';
+    document.querySelectorAll('[data-lang]').forEach(function (e) { e.hidden = e.getAttribute('data-lang') !== l; });
+    document.querySelectorAll('.langues button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-l') === l)); });
+    try { localStorage.setItem(k, l); } catch (e) {}
+  }
+  document.querySelectorAll('.langues button').forEach(function (b) { b.addEventListener('click', function () { mettre(b.getAttribute('data-l')); }); });
+  mettre(l);
+})();
+</script>
 </body>
 </html>
